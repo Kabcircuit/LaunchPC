@@ -56,13 +56,20 @@ main{overflow-x:clip}
 .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
 .meta{margin-top:14px;font-size:14px;color:var(--muted)}
 
-/* ---------- language switch animation */
-.lswipe{position:fixed;top:0;bottom:0;left:0;width:160px;pointer-events:none;z-index:300;view-transition-name:lswipe;
-  background:linear-gradient(90deg,transparent,rgba(30,107,255,.28) 34%,rgba(120,170,255,.75) 47%,#fff 50%,rgba(120,170,255,.75) 53%,rgba(30,107,255,.28) 66%,transparent)}
-html.vtl::view-transition-old(root),html.vtl::view-transition-new(root),html.vtl::view-transition-group(lswipe),html.vtl::view-transition-new(lswipe),html.vtl::view-transition-old(lswipe){animation:none;mix-blend-mode:normal}
-l-w{display:inline}
-l-w.lw,l-c,.lw-unit{position:relative;animation:lwIn .85s cubic-bezier(.22,1,.36,1) backwards}
-@keyframes lwIn{from{opacity:0;top:.55em;filter:blur(10px)}}
+/* ---------- language switch animation: a frosted band of light passes over the page */
+.lwrap{position:fixed;inset:0;z-index:500;overflow:hidden;pointer-events:none;display:none}
+.lwrap.on{display:block}
+.lband{position:absolute;top:-10px;bottom:-10px;left:0;width:200vw;will-change:transform;
+  background:radial-gradient(40% 60% at 8% 50%,rgba(30,107,255,.35),transparent 70%),radial-gradient(40% 60% at 92% 50%,rgba(30,107,255,.35),transparent 70%),linear-gradient(90deg,rgba(11,14,24,.0),#0B0E18 4%,#0B0E18 96%,rgba(11,14,24,0))}
+.lband::before,.lband::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:#fff;
+  box-shadow:0 0 12px 2px rgba(120,170,255,.95),0 0 40px 10px rgba(30,107,255,.55),0 0 90px 30px rgba(30,107,255,.25)}
+.lband::before{left:4%}.lband::after{right:4%}
+
+.lband::before,.lband::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:#fff;
+  box-shadow:0 0 12px 2px rgba(120,170,255,.95),0 0 40px 10px rgba(30,107,255,.55),0 0 90px 30px rgba(30,107,255,.25)}
+.lband::before{left:0}.lband::after{right:0}
+.tfade{animation:tfade .7s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes tfade{from{opacity:0;transform:translate3d(0,14px,0)}}
 .langbtn.flip{animation:lbflip .6s cubic-bezier(.34,1.56,.64,1)}
 @keyframes lbflip{0%{transform:perspective(200px) rotateX(0)}45%{transform:perspective(200px) rotateX(90deg)}100%{transform:perspective(200px) rotateX(0)}}
 /* ---------- language switch + Arabic */
@@ -1224,61 +1231,52 @@ function setLang(l, save) {
   renderMeta(); renderReleases();
   if (save) try { localStorage.setItem("lpc_lang", l); } catch (e) {}
 }
-// ---------- animated language switch: a light sweep reveals the new language, then the text floats in
-function splitIn(el, delay, letters) {
-  if (/flex|grid/.test(getComputedStyle(el).display)) return;
-  const orig = el.innerHTML, tok = {};
-  const units = letters ? el.textContent.replace(/\s/g, "").length : el.textContent.trim().split(/\s+/).length;
-  const step = Math.min(letters ? 24 : 60, 650 / Math.max(1, units));
-  let i = 0;
-  el._tok = tok;
-  const walk = node => [...node.childNodes].forEach(n => {
-    if (n.nodeType === 3) {
-      const frag = document.createDocumentFragment();
-      n.textContent.split(/(\s+)/).forEach(part => {
-        if (!part) return;
-        if (/^\s+$/.test(part)) return frag.append(part);
-        const w = document.createElement("l-w");
-        if (letters) [...part].forEach(ch => { const c = document.createElement("l-c"); c.textContent = ch; c.style.animationDelay = (delay + i++ * step) + "ms"; w.append(c); });
-        else { w.classList.add("lw"); w.textContent = part; w.style.animationDelay = (delay + i++ * step) + "ms"; }
-        frag.append(w);
-      });
-      n.replaceWith(frag);
-    } else if (n.nodeType === 1 && n.matches("h1 > span")) {
-      // gradient text animates as one piece so its colors never jump
-      n.classList.add("lw-unit"); n.style.animationDelay = (delay + i++ * step) + "ms";
-    } else if (n.nodeType === 1 && n.namespaceURI !== "http://www.w3.org/2000/svg") walk(n);
-  });
-  walk(el);
-  setTimeout(() => { if (el._tok === tok) el.innerHTML = orig; }, delay + i * step + 950);
-}
-function textIn(toAr, sweep) {
-  const vw = innerWidth, vh = innerHeight;
-  document.querySelectorAll("h1, h2, .eyebrow, .lead, .sh p, .chip > span, .ctas .btn > span, .tryrow .live > span, .final p").forEach(el => {
+// ---------- animated language switch: a frosted band of light passes over the page,
+// the language changes while it covers the screen, and the new text glides in behind it
+let switching = false;
+// the band is BW screens wide; halfway through its trip it covers the whole screen.
+// it slides in, waits there until the new language is in place, then slides out
+const BW = 2, H = 600;
+const lwrap = document.createElement("div"), band = document.createElement("div");
+lwrap.className = "lwrap"; lwrap.setAttribute("aria-hidden", "true"); band.className = "lband";
+lwrap.append(band); document.body.append(lwrap);                 // clipped to the screen so it never widens the page
+const T = x => `translate3d(${x}px,0,0)`;
+function glideIn(toAr, mid, to) {
+  const vw = innerWidth;
+  document.querySelectorAll("h1, h2, .eyebrow, .lead, .sh p, .chip > span, .ctas .btn > span, .tryrow .live > span, .final p, .meta").forEach(el => {
     const r = el.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > vh || !r.width) return;
-    const x = toAr ? 1 - r.right / vw : r.left / vw;
-    splitIn(el, sweep ? Math.max(0, x) * 620 + 80 : 0, !toAr && /^H[12]$/.test(el.tagName));
+    if (r.bottom < 0 || r.top > innerHeight || !r.width) return;
+    const x = toAr ? r.left + r.width * .3 : r.right - r.width * .3;   // where the band's back edge must reach
+    const left = toAr ? x - BW * vw : x;
+    const p = Math.min(1, Math.max(0, (left - mid) / (to - mid)));
+    const t = (1 - Math.cbrt(1 - p)) * H;                              // inverse of the ease-out below
+    el.classList.remove("tfade"); void el.offsetWidth;
+    el.style.animationDelay = Math.round(t) + "ms";
+    el.classList.add("tfade");
+    el.addEventListener("animationend", () => { el.classList.remove("tfade"); el.style.animationDelay = ""; }, {once:true});
   });
 }
 function switchLang(l) {
-  const toAr = l === "ar", root = document.documentElement, btn = document.getElementById("langBtn");
+  const toAr = l === "ar", btn = document.getElementById("langBtn");
+  if (switching) return;
   btn.classList.remove("flip"); void btn.offsetWidth; btn.classList.add("flip");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setLang(l, true);
-  if (!document.startViewTransition) { setLang(l, true); return textIn(toAr, false); }
-  root.classList.add("vtl");
-  const vt = document.startViewTransition(() => {
-    setLang(l, true);
-    const bar = document.createElement("div"); bar.className = "lswipe"; document.body.append(bar);
-    textIn(toAr, true);
-  });
-  vt.ready.then(() => {
-    const o = {duration:1000, easing:"cubic-bezier(.65,0,.35,1)", fill:"both"}, w = innerWidth;
-    root.animate({clipPath: toAr ? ["inset(0 0 0 100%)", "inset(0 0 0 0)"] : ["inset(0 100% 0 0)", "inset(0 0 0 0)"]}, {...o, pseudoElement:"::view-transition-new(root)"});
-    root.animate({opacity:[1, .35], transform:["scale(1)", "scale(.985)"], filter:["blur(0px)", "blur(4px)"]}, {...o, pseudoElement:"::view-transition-old(root)"});
-    root.animate({transform: toAr ? [`translateX(${w - 80}px)`, "translateX(-80px)"] : ["translateX(-80px)", `translateX(${w - 80}px)`], opacity:[1, 1, 0]}, {...o, pseudoElement:"::view-transition-new(lswipe)"});
-  }).catch(() => {});
-  vt.finished.finally(() => { root.classList.remove("vtl"); document.querySelectorAll(".lswipe").forEach(b => b.remove()); });
+  switching = true;
+  const vw = innerWidth, from = toAr ? vw : -BW * vw, to = toAr ? -BW * vw : vw, mid = (from + to) / 2;
+  let a1 = null, a2 = null;
+  const done = () => { lwrap.classList.remove("on"); a1?.cancel(); a2?.cancel(); band.style.transform = ""; switching = false; };
+  band.style.transform = T(from); lwrap.classList.add("on");
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    a1 = band.animate({transform:[T(from), T(mid)]}, {duration:H, easing:"cubic-bezier(.32,0,.67,0)", fill:"forwards"});
+    a1.finished.then(() => {
+      setLang(l, true); glideIn(toAr, mid, to);
+      document.body.offsetHeight;                                       // finish the new layout while covered
+      requestAnimationFrame(() => {
+        a2 = band.animate({transform:[T(mid), T(to)]}, {duration:H, easing:"cubic-bezier(.33,1,.68,1)", fill:"forwards"});
+        a2.finished.then(done, done);
+      });
+    }, done);
+  }));
 }
 document.getElementById("langBtn").addEventListener("click", () => switchLang(isAr() ? "en" : "ar"));
 
@@ -1362,6 +1360,22 @@ document.getElementById("dlmShare").addEventListener("click", async e => {
     else { await navigator.clipboard.writeText(url); btn.textContent = isAr() ? "تم نسخ الرابط" : "Link copied"; }
   } catch (err) {}
 });
+
+// ---------- warm up: load the other language's letters in the background so the first switch is instant
+function warmUp() {
+  const outer = document.createElement("div"), box = document.createElement("div");
+  outer.setAttribute("aria-hidden", "true");
+  outer.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;contain:strict";
+  box.style.cssText = "width:900px";
+  outer.append(box);
+  box.lang = "ar"; box.dir = "rtl";
+  box.style.fontFamily = '"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif';
+  box.innerHTML = [...document.querySelectorAll("[data-ar]")].map(el => `<p>${el.dataset.ar}</p>`).join("") + `<p style="font-weight:700;font-size:40px">${document.querySelector("h1").dataset.ar}</p>`;
+  document.body.append(outer);
+  box.offsetHeight;
+  setTimeout(() => outer.remove(), 4000);
+}
+(window.requestIdleCallback || (f => setTimeout(f, 300)))(warmUp);
 
 // ---------- start in the visitor's language
 let startLang = null;
