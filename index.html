@@ -56,20 +56,11 @@ main{overflow-x:clip}
 .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
 .meta{margin-top:14px;font-size:14px;color:var(--muted)}
 
-/* ---------- language switch animation: a frosted band of light passes over the page */
+/* ---------- language switch animation: text fades, a line of light sweeps, new text appears */
 .lwrap{position:fixed;inset:0;z-index:500;overflow:hidden;pointer-events:none;display:none}
 .lwrap.on{display:block}
-.lband{position:absolute;top:-10px;bottom:-10px;left:0;width:200vw;will-change:transform;
-  background:radial-gradient(40% 60% at 8% 50%,rgba(30,107,255,.35),transparent 70%),radial-gradient(40% 60% at 92% 50%,rgba(30,107,255,.35),transparent 70%),linear-gradient(90deg,rgba(11,14,24,.0),#0B0E18 4%,#0B0E18 96%,rgba(11,14,24,0))}
-.lband::before,.lband::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:#fff;
-  box-shadow:0 0 12px 2px rgba(120,170,255,.95),0 0 40px 10px rgba(30,107,255,.55),0 0 90px 30px rgba(30,107,255,.25)}
-.lband::before{left:4%}.lband::after{right:4%}
-
-.lband::before,.lband::after{content:"";position:absolute;top:0;bottom:0;width:3px;background:#fff;
-  box-shadow:0 0 12px 2px rgba(120,170,255,.95),0 0 40px 10px rgba(30,107,255,.55),0 0 90px 30px rgba(30,107,255,.25)}
-.lband::before{left:0}.lband::after{right:0}
-.tfade{animation:tfade .7s cubic-bezier(.22,1,.36,1) backwards}
-@keyframes tfade{from{opacity:0;transform:translate3d(0,14px,0)}}
+.lline{position:absolute;top:-10px;bottom:-10px;left:0;width:3px;margin-left:-1.5px;background:#fff;will-change:transform;
+  box-shadow:0 0 10px 2px rgba(150,190,255,.95),0 0 36px 9px rgba(30,107,255,.6),0 0 90px 28px rgba(30,107,255,.28)}
 .langbtn.flip{animation:lbflip .6s cubic-bezier(.34,1.56,.64,1)}
 @keyframes lbflip{0%{transform:perspective(200px) rotateX(0)}45%{transform:perspective(200px) rotateX(90deg)}100%{transform:perspective(200px) rotateX(0)}}
 /* ---------- language switch + Arabic */
@@ -1231,30 +1222,19 @@ function setLang(l, save) {
   renderMeta(); renderReleases();
   if (save) try { localStorage.setItem("lpc_lang", l); } catch (e) {}
 }
-// ---------- animated language switch: a frosted band of light passes over the page,
-// the language changes while it covers the screen, and the new text glides in behind it
+// ---------- animated language switch
 let switching = false;
-// the band is BW screens wide; halfway through its trip it covers the whole screen.
-// it slides in, waits there until the new language is in place, then slides out
-const BW = 2, H = 600;
-const lwrap = document.createElement("div"), band = document.createElement("div");
-lwrap.className = "lwrap"; lwrap.setAttribute("aria-hidden", "true"); band.className = "lband";
-lwrap.append(band); document.body.append(lwrap);                 // clipped to the screen so it never widens the page
-const T = x => `translate3d(${x}px,0,0)`;
-function glideIn(toAr, mid, to) {
-  const vw = innerWidth;
-  document.querySelectorAll("h1, h2, .eyebrow, .lead, .sh p, .chip > span, .ctas .btn > span, .tryrow .live > span, .final p, .meta").forEach(el => {
-    const r = el.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > innerHeight || !r.width) return;
-    const x = toAr ? r.left + r.width * .3 : r.right - r.width * .3;   // where the band's back edge must reach
-    const left = toAr ? x - BW * vw : x;
-    const p = Math.min(1, Math.max(0, (left - mid) / (to - mid)));
-    const t = (1 - Math.cbrt(1 - p)) * H;                              // inverse of the ease-out below
-    el.classList.remove("tfade"); void el.offsetWidth;
-    el.style.animationDelay = Math.round(t) + "ms";
-    el.classList.add("tfade");
-    el.addEventListener("animationend", () => { el.classList.remove("tfade"); el.style.animationDelay = ""; }, {once:true});
-  });
+// Switching language: the text fades away for a moment (the backgrounds stay), the page changes
+// direction while nothing can be seen moving, then a line of light sweeps across and the new
+// text appears as the line passes over it.
+const lwrap = document.createElement("div"), line = document.createElement("div");
+lwrap.className = "lwrap"; lwrap.setAttribute("aria-hidden", "true"); line.className = "lline";
+lwrap.append(line); document.body.append(lwrap);                  // clipped to the screen so it never widens the page
+const SWEEP = 900, OUT = 130;
+const outInv = x => 1 - Math.cbrt(1 - Math.min(1, Math.max(0, x)));               // inverse of ease-out-cubic
+function textTargets() {
+  return [...document.querySelectorAll(".nav > *, .hero .chip, .hero h1, .hero .lead, .hero .ctas, .hero .meta, .tryrow, .sh, .grid > *, .steps > *, .trust > *, .rel, .rmore, .faq > *, .fb, .final, footer .wrap > *")]
+    .filter(el => { const r = el.getBoundingClientRect(); return r.width && r.bottom > -40 && r.top < innerHeight + 40; });
 }
 function switchLang(l) {
   const toAr = l === "ar", btn = document.getElementById("langBtn");
@@ -1262,21 +1242,32 @@ function switchLang(l) {
   btn.classList.remove("flip"); void btn.offsetWidth; btn.classList.add("flip");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return setLang(l, true);
   switching = true;
-  const vw = innerWidth, from = toAr ? vw : -BW * vw, to = toAr ? -BW * vw : vw, mid = (from + to) / 2;
-  let a1 = null, a2 = null;
-  const done = () => { lwrap.classList.remove("on"); a1?.cancel(); a2?.cancel(); band.style.transform = ""; switching = false; };
-  band.style.transform = T(from); lwrap.classList.add("on");
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    a1 = band.animate({transform:[T(from), T(mid)]}, {duration:H, easing:"cubic-bezier(.32,0,.67,0)", fill:"forwards"});
-    a1.finished.then(() => {
-      setLang(l, true); glideIn(toAr, mid, to);
-      document.body.offsetHeight;                                       // finish the new layout while covered
-      requestAnimationFrame(() => {
-        a2 = band.animate({transform:[T(mid), T(to)]}, {duration:H, easing:"cubic-bezier(.33,1,.68,1)", fill:"forwards"});
-        a2.finished.then(done, done);
-      });
-    }, done);
-  }));
+  const vw = innerWidth, x0 = toAr ? vw + 10 : -10, x1 = toAr ? -60 : vw + 60;
+  // 1. fade the current text out
+  const old = textTargets();
+  const outs = old.map(el => el.animate([{opacity:1, transform:"none"}, {opacity:0, transform:"translate3d(0,-6px,0)"}], {duration:OUT, easing:"ease-in", fill:"forwards"}));
+  // 2. the line starts sweeping at the same time
+  lwrap.classList.add("on");
+  const sweep = line.animate({transform:[`translate3d(${x0}px,0,0)`, `translate3d(${x1}px,0,0)`]}, {duration:SWEEP, easing:"cubic-bezier(.33,1,.68,1)", fill:"forwards"});
+  const t0 = performance.now();
+  const finish = () => { lwrap.classList.remove("on"); sweep.cancel(); switching = false; };
+  sweep.finished.then(finish, finish);
+  Promise.all(outs.map(a => a.finished.catch(() => {}))).then(() => {
+    // 3. nothing is visible now, so change the language and direction
+    setLang(l, true);
+    const now = performance.now() - t0, fresh = textTargets();
+    old.forEach((el, i) => { if (!fresh.includes(el)) outs[i].cancel(); });
+    // 4. each piece of text appears when the line reaches it
+    fresh.forEach(el => {
+      const r = el.getBoundingClientRect();
+      const edge = toAr ? r.right - r.width * .15 : r.left + r.width * .15;      // the side the line meets first
+      const arrive = outInv((edge - x0) / (x1 - x0)) * SWEEP;
+      const delay = Math.max(0, arrive - now);
+      const inA = el.animate([{opacity:0, transform:"translate3d(0,12px,0)"}, {opacity:1, transform:"none"}], {duration:520, delay, easing:"cubic-bezier(.22,1,.36,1)", fill:"both"});
+      const i = old.indexOf(el);
+      inA.finished.then(() => { if (i >= 0) outs[i].cancel(); inA.cancel(); }, () => {});
+    });
+  });
 }
 document.getElementById("langBtn").addEventListener("click", () => switchLang(isAr() ? "en" : "ar"));
 
