@@ -56,11 +56,7 @@ main{overflow-x:clip}
 .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
 .meta{margin-top:14px;font-size:14px;color:var(--muted)}
 
-/* ---------- language switch animation: text fades, a line of light sweeps, new text appears */
-.lwrap{position:fixed;inset:0;z-index:500;overflow:hidden;pointer-events:none;display:none}
-.lwrap.on{display:block}
-.lline{position:absolute;top:-10px;bottom:-10px;left:0;width:3px;margin-left:-1.5px;background:#fff;will-change:transform;
-  box-shadow:0 0 10px 2px rgba(150,190,255,.95),0 0 36px 9px rgba(30,107,255,.6),0 0 90px 28px rgba(30,107,255,.28)}
+/* ---------- language switch animation: text fades out, new text sweeps in */
 .langbtn.flip{animation:lbflip .6s cubic-bezier(.34,1.56,.64,1)}
 @keyframes lbflip{0%{transform:perspective(200px) rotateX(0)}45%{transform:perspective(200px) rotateX(90deg)}100%{transform:perspective(200px) rotateX(0)}}
 /* ---------- language switch + Arabic */
@@ -1225,11 +1221,8 @@ function setLang(l, save) {
 // ---------- animated language switch
 let switching = false;
 // Switching language: the text fades away for a moment (the backgrounds stay), the page changes
-// direction while nothing can be seen moving, then a line of light sweeps across and the new
-// text appears as the line passes over it.
-const lwrap = document.createElement("div"), line = document.createElement("div");
-lwrap.className = "lwrap"; lwrap.setAttribute("aria-hidden", "true"); line.className = "lline";
-lwrap.append(line); document.body.append(lwrap);                  // clipped to the screen so it never widens the page
+// direction while nothing can be seen moving, then the new text sweeps in across the screen,
+// right to left into Arabic and left to right into English.
 const SWEEP = 900, OUT = 130;
 const outInv = x => 1 - Math.cbrt(1 - Math.min(1, Math.max(0, x)));               // inverse of ease-out-cubic
 function textTargets() {
@@ -1246,21 +1239,18 @@ function switchLang(l) {
   // 1. fade the current text out
   const old = textTargets();
   const outs = old.map(el => el.animate([{opacity:1, transform:"none"}, {opacity:0, transform:"translate3d(0,-6px,0)"}], {duration:OUT, easing:"ease-in", fill:"forwards"}));
-  // 2. the line starts sweeping at the same time
-  lwrap.classList.add("on");
-  const sweep = line.animate({transform:[`translate3d(${x0}px,0,0)`, `translate3d(${x1}px,0,0)`]}, {duration:SWEEP, easing:"cubic-bezier(.33,1,.68,1)", fill:"forwards"});
+  // 2. an invisible sweep (same timing as before) decides when each piece of new text appears
   const t0 = performance.now();
-  const finish = () => { lwrap.classList.remove("on"); sweep.cancel(); switching = false; };
-  sweep.finished.then(finish, finish);
+  setTimeout(() => { switching = false; }, SWEEP);
   Promise.all(outs.map(a => a.finished.catch(() => {}))).then(() => {
     // 3. nothing is visible now, so change the language and direction
     setLang(l, true);
     const now = performance.now() - t0, fresh = textTargets();
     old.forEach((el, i) => { if (!fresh.includes(el)) outs[i].cancel(); });
-    // 4. each piece of text appears when the line reaches it
+    // 4. each piece of text appears when the sweep reaches it
     fresh.forEach(el => {
       const r = el.getBoundingClientRect();
-      const edge = toAr ? r.right - r.width * .15 : r.left + r.width * .15;      // the side the line meets first
+      const edge = toAr ? r.right - r.width * .15 : r.left + r.width * .15;      // the side the sweep meets first
       const arrive = outInv((edge - x0) / (x1 - x0)) * SWEEP;
       const delay = Math.max(0, arrive - now);
       const inA = el.animate([{opacity:0, transform:"translate3d(0,12px,0)"}, {opacity:1, transform:"none"}], {duration:520, delay, easing:"cubic-bezier(.22,1,.36,1)", fill:"both"});
