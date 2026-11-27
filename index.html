@@ -6,6 +6,18 @@
 <title>LaunchPC – Clean up and speed up your Windows PC</title>
 <meta name="description" content="LaunchPC shows what's filling your drive and slowing your PC down, then helps you fix it in a click. Free for Windows 10 and 11.">
 <meta name="theme-color" content="#0B0C10">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LaunchPC">
+<meta property="og:title" content="LaunchPC – Clean up and speed up your Windows PC">
+<meta property="og:description" content="Junk, huge files, duplicates and startup apps, all in one place. Free for Windows 10 and 11.">
+<meta property="og:url" content="https://khaledahmed212.github.io/LaunchPC/">
+<meta property="og:image" content="https://khaledahmed212.github.io/LaunchPC/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="LaunchPC: your whole PC, cleaned up in one place">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://khaledahmed212.github.io/LaunchPC/og.jpg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Crect width='160' height='160' rx='40' fill='%231E6BFF'/%3E%3Cg transform='rotate(45 80 80)'%3E%3Cpath d='M66 108 Q80 152 94 108 Z' fill='%23FF8A1F'/%3E%3Cpath d='M58 78 L40 100 L40 112 L58 102 Z' fill='%23BFDBFF'/%3E%3Cpath d='M102 78 L120 100 L120 112 L102 102 Z' fill='%23BFDBFF'/%3E%3Cpath d='M80 22 C96 34 104 56 102 86 L102 102 L58 102 L58 86 C56 56 64 34 80 22 Z' fill='white'/%3E%3Ccircle cx='80' cy='66' r='12' fill='%231E6BFF' stroke='%23BFDBFF' stroke-width='5'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 :root{--bg:#0B0C10;--panel:#14161E;--panel2:#1B1E28;--border:#252A37;--text:#ECEEF3;--muted:#9AA1B2;--accent:#1E6BFF;--accent2:#5C9BFF;--ease:cubic-bezier(.22,1,.36,1)}
@@ -44,6 +56,100 @@ main{overflow-x:clip}
 .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
 .meta{margin-top:14px;font-size:14px;color:var(--muted)}
 
+/* ---------- language switch + Arabic */
+.langbtn{height:34px;padding:0 13px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:var(--text);font:600 14px "Segoe UI",Tahoma,system-ui,sans-serif;cursor:pointer;transition:background-color .2s,border-color .2s}
+.langbtn:hover{background:#232735}
+html[lang=ar] body{font-family:"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif}
+html[lang=ar] h1,html[lang=ar] h2,html[lang=ar] h3{font-family:"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif;letter-spacing:0}
+html[lang=ar] .hero h1{line-height:1.22}
+html[lang=ar] .eyebrow{letter-spacing:0;font-size:14px}
+html[lang=ar] .lead,html[lang=ar] .card p,html[lang=ar] .faq p{line-height:1.8}
+.stage,.tryrow #tourBtn svg{direction:ltr}
+/* ---------- what's new */
+.rel{position:relative;max-width:780px;margin:0 auto;padding-inline-start:34px}
+.rel::before{content:"";position:absolute;inset-inline-start:9px;top:10px;bottom:10px;width:2px;border-radius:2px;background:linear-gradient(var(--accent),var(--border) 70%)}
+.ritem{position:relative;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px 24px;margin-bottom:16px;transition:border-color .3s,transform .4s var(--ease)}
+.ritem:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));transform:translateY(-2px)}
+.ritem::before{content:"";position:absolute;inset-inline-start:-31px;top:25px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--accent2)}
+.ritem.latest::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 25%,transparent)}
+.rhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rhead b{font-size:19px;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif}
+.rhead .tag{font-size:11.5px;font-weight:700;padding:2px 10px;border-radius:20px;background:color-mix(in srgb,#34D399 16%,transparent);color:#34D399}
+.rhead time{margin-inline-start:auto;color:var(--muted);font-size:13.5px}
+.ritem p{color:var(--muted);margin:8px 0 12px}
+.ritem ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ritem li{display:flex;gap:12px;font-size:15px;line-height:1.5}
+.ritem li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent2);margin-top:9px}
+.rel .ritem:not(.latest) li{color:#C9CEDA}
+.ritem[dir=ltr]{text-align:left}
+.rmore{display:flex;justify-content:center;margin-top:6px}
+/* ---------- feedback */
+.fb{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:26px 28px;border-radius:22px;border:1px solid var(--border);background:linear-gradient(135deg,var(--panel),color-mix(in srgb,var(--accent) 8%,var(--panel)))}
+.fb-ic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent2)}
+.fb-ic svg.i{width:24px;height:24px}
+.fb-t{flex:1;min-width:240px}
+.fb-t h3{font-size:20px}
+.fb-t p{margin:4px 0 0;color:var(--muted)}
+.fb-b{display:flex;gap:10px;flex-wrap:wrap}
+.fb-b svg.i{width:18px;height:18px}
+footer .flinks{display:flex;gap:22px;flex-wrap:wrap}
+/* ---------- download helper */
+.dlm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(5,7,12,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .3s var(--ease)}
+.dlm[hidden]{display:none}
+.dlm.on{opacity:1}
+.dlm-card{position:relative;width:100%;max-width:500px;max-height:calc(100vh - 40px);overflow-y:auto;background:var(--panel);border:1px solid var(--border);border-radius:24px;padding:30px 28px 24px;text-align:center;box-shadow:0 40px 100px rgba(0,0,0,.6);transform:translateY(18px) scale(.97);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.dlm.on .dlm-card{transform:none}
+.dlm-x{position:absolute;top:14px;inset-inline-end:14px;width:34px;height:34px;border-radius:10px;border:0;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer}
+.dlm-x:hover{background:var(--panel2);color:var(--text)}
+.dlm-ok{width:54px;height:54px;margin:0 auto 14px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,#34D399 16%,transparent);color:#34D399}
+.dlm-ok.pc{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent2)}
+.dlm-ok svg.i{width:26px;height:26px}
+.dlm.on .dlm-ok svg{animation:dlmdrop 1.4s var(--ease) infinite}
+@keyframes dlmdrop{0%{transform:translateY(-4px);opacity:0}30%{opacity:1}60%,100%{transform:translateY(2px);opacity:1}}
+.dlm-card h3{font-size:22px}
+.dlm-sub{color:var(--muted);margin:8px auto 18px;max-width:420px;font-size:15px}
+.dlm-sub b{color:var(--text)}
+.ss{position:relative;text-align:left;background:#0B5CAD;color:#fff;border-radius:6px;padding:20px 22px 16px;font:13px/1.45 "Segoe UI",system-ui,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.35);overflow:hidden;min-height:200px}
+.ss-t{font-size:22px;font-weight:300;margin-bottom:10px;font-family:"Segoe UI Light","Segoe UI",system-ui,sans-serif}
+.ss-b{opacity:.95;max-width:380px}
+.ss-more{display:inline-block;margin-top:10px;text-decoration:underline;font-weight:600;border-radius:4px;padding:1px 3px;margin-left:-3px;transition:box-shadow .3s}
+.ss-info{margin-top:10px;max-height:0;opacity:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s}
+.ss-btns{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.ss-btn{min-width:96px;text-align:center;padding:5px 12px;border:1px solid rgba(255,255,255,.9);color:#fff;font-size:12.5px;transition:box-shadow .3s,opacity .3s,transform .3s}
+.ss-btn.run{opacity:0;transform:translateY(4px)}
+.ss[data-step="1"] .ss-more,.ss[data-step="2"] .ss-btn.run{box-shadow:0 0 0 3px #FFD24D;animation:sspulse 1.4s ease-in-out infinite}
+.ss[data-step="2"] .ss-info{max-height:60px;opacity:1}
+.ss[data-step="2"] .ss-btn.run{opacity:1;transform:none}
+.ss-cur{position:absolute;width:22px;height:22px;left:0;top:0;transition:left .8s var(--ease),top .8s var(--ease);filter:drop-shadow(0 2px 3px rgba(0,0,0,.4));pointer-events:none}
+.ss-cur.tap{animation:sstap .4s ease}
+@keyframes sspulse{50%{box-shadow:0 0 0 6px rgba(255,210,77,.45)}}
+@keyframes sstap{50%{transform:scale(.8)}}
+.dlm-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;text-align:start}
+.dlm-steps li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--panel2);cursor:pointer;transition:border-color .3s,background-color .3s}
+.dlm-steps li b{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--bg);font-size:13px;transition:background-color .3s,color .3s}
+.dlm-steps li span b{width:auto;height:auto;display:inline;background:none;font-size:inherit}
+.dlm-steps li.on{border-color:color-mix(in srgb,var(--accent) 55%,var(--border));background:color-mix(in srgb,var(--accent) 10%,var(--panel2))}
+.dlm-steps li.on > b{background:var(--accent);color:#fff}
+.dlm-note{margin:16px 0 0;color:var(--muted);font-size:13.5px}
+.dlm-note a{color:var(--accent2);text-decoration:underline}
+.dlm-link{margin:0 auto 16px;padding:10px 14px;border-radius:12px;border:1px dashed var(--border);background:var(--panel2);font-weight:600;color:var(--accent2);user-select:all;width:fit-content;max-width:100%}
+.dlm-acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+@media(max-width:420px){.brand .badge{display:none}.wrap{padding:0 18px}}
+@media(max-width:760px){
+  .langbtn{height:32px;padding:0 11px;font-size:13px}
+  .links{gap:10px}.nav{gap:10px}.nav .btn.sm{padding:0 14px;height:36px}
+  .brand{font-size:19px;gap:8px}.brand svg{width:30px;height:30px}
+  .rel{padding-inline-start:26px}
+  .rel::before{inset-inline-start:5px}
+  .ritem{padding:18px}
+  .ritem::before{inset-inline-start:-27px}
+  .rhead time{margin-inline-start:0;width:100%}
+  .fb{padding:22px 20px}
+  .fb-b{width:100%}.fb-b .btn{flex:1}
+  .dlm-card{padding:26px 18px 20px}
+  .ss{padding:16px 16px 14px;min-height:190px}
+  .ss-t{font-size:19px}
+}
 /* Windows desktop around the preview */
 #tourBtn svg.i{color:var(--accent2);fill:currentColor;stroke:none;width:16px;height:16px}
 .stage{width:100%;position:relative;padding:42px 56px 0;border-radius:22px;border:1px solid var(--border);overflow:hidden;isolation:isolate;transition:padding .45s var(--ease);
@@ -448,28 +554,28 @@ footer a:hover{color:var(--text)}
 </svg>
 
 <header id="top"><div class="wrap nav">
-  <a href="#" class="brand"><svg width="34" height="34"><use href="#logo"/></svg><b style="font-weight:700">Launch<span>PC</span></b><em class="badge" style="font-style:normal">BETA</em></a>
+  <a href="#" class="brand" dir="ltr"><svg width="34" height="34"><use href="#logo"/></svg><b style="font-weight:700">Launch<span>PC</span></b><em class="badge" style="font-style:normal">BETA</em></a>
   <nav class="links">
-    <a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
-    <a href="https://github.com/khaledahmed212/LaunchPC" target="_blank" rel="noopener">GitHub</a>
-    <a class="btn primary sm dl" href="https://github.com/khaledahmed212/LaunchPC/releases/download/v0.1.1-beta/LaunchPC.exe">Download</a>
+    <a href="#features" data-ar="المزايا">Features</a><a href="#how" data-ar="كيف يعمل">How it works</a><a href="#whatsnew" data-ar="الجديد">What's new</a><a href="#faq" data-ar="الأسئلة">FAQ</a>
+    <button class="langbtn" id="langBtn" type="button" lang="ar">عربي</button>
+    <a class="btn primary sm dl" href="https://github.com/khaledahmed212/LaunchPC/releases/download/v0.1.1-beta/LaunchPC.exe" data-ar="تحميل">Download</a>
   </nav>
 </div></header>
 
 <main>
 <section class="hero" style="padding-bottom:30px"><div class="wrap">
-  <span class="chip"><i></i>Free for Windows 10 and 11</span>
-  <h1>Your whole PC, cleaned up <span>in one place.</span></h1>
-  <p class="lead">LaunchPC shows what's filling your drive and slowing you down: junk files, huge files, duplicates, apps you never use and apps that launch with Windows. Then it helps you fix it in a click.</p>
+  <span class="chip"><i></i><span data-ar="مجاني لويندوز 10 و 11">Free for Windows 10 and 11</span></span>
+  <h1 data-ar="جهازك كله، نظيف <span>من مكان واحد.</span>">Your whole PC, cleaned up <span>in one place.</span></h1>
+  <p class="lead" data-ar="يكشف لك LaunchPC ما يملأ قرصك ويبطئ جهازك: الملفات غير الضرورية، والملفات الضخمة، والملفات المكررة، والبرامج التي لا تستخدمها، والبرامج التي تعمل مع بدء ويندوز. ثم يساعدك على إصلاح كل ذلك بنقرة واحدة.">LaunchPC shows what's filling your drive and slowing you down: junk files, huge files, duplicates, apps you never use and apps that launch with Windows. Then it helps you fix it in a click.</p>
   <div class="ctas" id="download">
-    <a class="btn primary big dl" href="https://github.com/khaledahmed212/LaunchPC/releases/download/v0.1.1-beta/LaunchPC.exe"><svg class="i"><use href="#dl"/></svg>Download for Windows</a>
-    <a class="btn ghost big" href="#features">See what it does</a>
+    <a class="btn primary big dl" href="https://github.com/khaledahmed212/LaunchPC/releases/download/v0.1.1-beta/LaunchPC.exe"><svg class="i"><use href="#dl"/></svg><span data-ar="تحميل لويندوز">Download for Windows</span></a>
+    <a class="btn ghost big" href="#features" data-ar="اكتشف ما يفعله">See what it does</a>
   </div>
   <div class="meta" id="meta">Version 0.1.1 Beta · 12.9 MB · No account needed</div>
 
   <div class="trywrap reveal">
-    <div class="tryrow"><span class="live"><i></i>This is a live preview. Click around.</span>
-      <button class="btn ghost sm" id="tourBtn"><svg class="i"><use href="#p-play"/></svg>Take the 1-minute tour</button></div>
+    <div class="tryrow"><span class="live"><i></i><span data-ar="هذه معاينة تفاعلية. جرّب الضغط على أي شيء.">This is a live preview. Click around.</span></span>
+      <button class="btn ghost sm" id="tourBtn"><svg class="i"><use href="#p-play"/></svg><span data-ar="جولة سريعة في دقيقة">Take the 1-minute tour</span></button></div>
     <div class="stage" id="stage">
     <div class="lp" id="lp" data-theme="dark" aria-label="Interactive LaunchPC preview">
       <div class="p-tb"><svg class="ti"><use href="#logo"/></svg><span class="tt">LaunchPC</span>
@@ -506,58 +612,114 @@ footer a:hover{color:var(--text)}
 </div></section>
 
 <section id="features"><div class="wrap">
-  <div class="sh reveal"><span class="eyebrow">Features</span><h2>Everything in one place</h2><p>No more digging through settings and folders. LaunchPC brings it all together.</p></div>
+  <div class="sh reveal"><span class="eyebrow" data-ar="المزايا">Features</span><h2 data-ar="كل شيء في مكان واحد">Everything in one place</h2><p data-ar="لا داعي للبحث في الإعدادات والمجلدات. LaunchPC يجمع كل شيء لك.">No more digging through settings and folders. LaunchPC brings it all together.</p></div>
   <div class="grid">
-    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></div><h3>Trash &amp; junk</h3><p>Empty the Recycle Bin and clear temp files, crash reports and old Windows Update downloads.</p></div>
-    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><h3>Space by folder</h3><p>See which folders take the most space and click into them to find what's eating your drive.</p></div>
-    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></div><h3>Largest &amp; unused files</h3><p>Find your biggest files and the ones you haven't opened in months, with search and filters.</p></div>
-    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></svg></div><h3>Duplicate finder</h3><p>Spot exact copies of the same file and keep just one.</p></div>
-    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v9"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></div><h3>Faster startup</h3><p>Turn off apps that launch with Windows, including Store apps and scheduled ones. Windows' own items stay protected.</p></div>
-    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>Live performance</h3><p>CPU, memory, disk and network, with a Task Manager style list of the apps using the most.</p></div>
-    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></div><h3>Installed apps</h3><p>See every program sorted by size and uninstall the ones you don't use.</p></div>
-    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg></div><h3>Tips &amp; recommendations</h3><p>A health score, one-click fixes and simple tips for speed, storage, gaming and safety.</p></div>
-    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></div><h3>Updates itself</h3><p>Light and dark mode, accent colors, and new versions install right from inside the app.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></div><h3 data-ar="سلة المحذوفات والملفات غير الضرورية">Trash &amp; junk</h3><p data-ar="أفرغ سلة المحذوفات وامسح الملفات المؤقتة وتقارير الأعطال وبقايا تحديثات ويندوز القديمة.">Empty the Recycle Bin and clear temp files, crash reports and old Windows Update downloads.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 12A9 9 0 1 1 12 3v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><h3 data-ar="المساحة حسب المجلد">Space by folder</h3><p data-ar="اعرف أي المجلدات تأخذ أكبر مساحة، وادخل إليها لتكتشف ما الذي يملأ قرصك.">See which folders take the most space and click into them to find what's eating your drive.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V11"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M21 20H3"/></svg></div><h3 data-ar="الملفات الأكبر وغير المستخدمة">Largest &amp; unused files</h3><p data-ar="اعثر على أكبر ملفاتك والملفات التي لم تفتحها منذ شهور، مع البحث والفلاتر.">Find your biggest files and the ones you haven't opened in months, with search and filters.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M16 8V5.5A2.5 2.5 0 0 0 13.5 3h-8A2.5 2.5 0 0 0 3 5.5v8A2.5 2.5 0 0 0 5.5 16H8"/></svg></div><h3 data-ar="الملفات المكررة">Duplicate finder</h3><p data-ar="اكتشف النسخ المتطابقة من نفس الملف واحتفظ بنسخة واحدة فقط.">Spot exact copies of the same file and keep just one.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v9"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg></div><h3 data-ar="تشغيل أسرع">Faster startup</h3><p data-ar="أوقف البرامج التي تعمل مع بدء ويندوز، بما فيها تطبيقات المتجر والمهام المجدولة. عناصر ويندوز الأساسية تبقى محمية.">Turn off apps that launch with Windows, including Store apps and scheduled ones. Windows' own items stay protected.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3 data-ar="الأداء المباشر">Live performance</h3><p data-ar="المعالج والذاكرة والقرص والشبكة، مع قائمة تشبه مدير المهام للبرامج الأكثر استهلاكًا.">CPU, memory, disk and network, with a Task Manager style list of the apps using the most.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></div><h3 data-ar="البرامج المثبتة">Installed apps</h3><p data-ar="شاهد كل البرامج مرتبة حسب الحجم، واحذف ما لا تستخدمه.">See every program sorted by size and uninstall the ones you don't use.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg></div><h3 data-ar="نصائح وتوصيات">Tips &amp; recommendations</h3><p data-ar="تقييم لصحة جهازك، وإصلاحات بنقرة واحدة، ونصائح بسيطة للسرعة والتخزين والألعاب والأمان.">A health score, one-click fixes and simple tips for speed, storage, gaming and safety.</p></div>
+    <div class="card reveal"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></svg></div><h3 data-ar="يحدّث نفسه">Updates itself</h3><p data-ar="وضع فاتح وداكن، وألوان مميزة، والإصدارات الجديدة تُثبَّت من داخل التطبيق مباشرة.">Light and dark mode, accent colors, and new versions install right from inside the app.</p></div>
   </div>
 </div></section>
 
 <section id="how" style="padding-top:20px"><div class="wrap">
-  <div class="sh reveal"><span class="eyebrow">How it works</span><h2>Three steps to a cleaner PC</h2></div>
+  <div class="sh reveal"><span class="eyebrow" data-ar="كيف يعمل">How it works</span><h2 data-ar="ثلاث خطوات لجهاز أنظف">Three steps to a cleaner PC</h2></div>
   <div class="steps">
-    <div class="step reveal"><div class="n">1</div><h3>Download and open</h3><p>One small app. No installer and no account.</p></div>
-    <div class="step reveal"><div class="n">2</div><h3>It scans automatically</h3><p>LaunchPC checks your drives, folders and startup apps in the background.</p></div>
-    <div class="step reveal"><div class="n">3</div><h3>Fix what matters</h3><p>Follow the recommendations and free up space in a few clicks.</p></div>
+    <div class="step reveal"><div class="n">1</div><h3 data-ar="حمّله وافتحه">Download and open</h3><p data-ar="تطبيق صغير، بدون تثبيت وبدون حساب.">One small app. No installer and no account.</p></div>
+    <div class="step reveal"><div class="n">2</div><h3 data-ar="يفحص تلقائيًا">It scans automatically</h3><p data-ar="يفحص LaunchPC أقراصك ومجلداتك وبرامج بدء التشغيل في الخلفية.">LaunchPC checks your drives, folders and startup apps in the background.</p></div>
+    <div class="step reveal"><div class="n">3</div><h3 data-ar="أصلح ما يهم">Fix what matters</h3><p data-ar="اتبع التوصيات ووفّر المساحة ببضع نقرات.">Follow the recommendations and free up space in a few clicks.</p></div>
   </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap"><div class="trust reveal">
-  <div><h3><svg class="i"><use href="#check"/></svg>Safe by design</h3><p>Files you remove go to the Recycle Bin first, so you can always get them back.</p></div>
-  <div><h3><svg class="i"><use href="#check"/></svg>Stays on your PC</h3><p>Scans run on your computer. Nothing is uploaded anywhere.</p></div>
-  <div><h3><svg class="i"><use href="#check"/></svg>No fake boosters</h3><p>No "RAM boosters" or registry cleaners. Only fixes that really help.</p></div>
+  <div><h3><svg class="i"><use href="#check"/></svg><span data-ar="آمن من الأساس">Safe by design</span></h3><p data-ar="الملفات التي تحذفها تذهب إلى سلة المحذوفات أولًا، فيمكنك استرجاعها دائمًا.">Files you remove go to the Recycle Bin first, so you can always get them back.</p></div>
+  <div><h3><svg class="i"><use href="#check"/></svg><span data-ar="يبقى على جهازك">Stays on your PC</span></h3><p data-ar="الفحص يتم على جهازك، ولا يُرفع أي شيء إلى الإنترنت.">Scans run on your computer. Nothing is uploaded anywhere.</p></div>
+  <div><h3><svg class="i"><use href="#check"/></svg><span data-ar="بدون مسرّعات وهمية">No fake boosters</span></h3><p data-ar="لا «مسرّعات رام» ولا منظفات للسجل. فقط إصلاحات تفيد فعلًا.">No "RAM boosters" or registry cleaners. Only fixes that really help.</p></div>
 </div></div></section>
 
+<section id="whatsnew" style="padding-top:20px"><div class="wrap">
+  <div class="sh reveal"><span class="eyebrow" data-ar="الجديد">What's new</span><h2 data-ar="يتحسن باستمرار">Always getting better</h2><p data-ar="كل تحديث، مباشرة من GitHub. ملاحظات الإصدارات باللغة الإنجليزية.">Every update, straight from GitHub.</p></div>
+  <div class="rel reveal" id="relList">
+    <article class="ritem latest"><div class="rhead"><b>0.1.1 Beta</b><span class="tag">Latest</span><time datetime="2026-11-26">November 26, 2026</time></div>
+      <p>Notifications and smoother animations.</p>
+      <ul><li>Notification center: a bell with your history of cleanups, scans and alerts</li><li>Smart alerts when a drive is almost full, junk piles up, or a new app starts with Windows</li><li>Startup apps now show clean names, and apps listed twice (like OneDrive) show once</li><li>Smoother look: circle animation when switching light/dark, soft glows, ripples and more</li><li>New "Extra effects" switch in Settings for slower PCs</li></ul></article>
+    <article class="ritem"><div class="rhead"><b>0.1.0 Beta</b><time datetime="2026-11-26">November 26, 2026</time></div>
+      <p>The first public beta of LaunchPC.</p>
+      <ul><li>Health score and recommendations</li><li>Trash and junk cleanup</li><li>Space by folder, largest files, unused files and old downloads</li><li>Duplicate finder</li><li>Installed apps and startup apps</li><li>Live performance with a Task Manager style apps list</li><li>Light and dark mode, and in-app updates</li></ul></article>
+  </div>
+  <div class="rmore reveal"><a class="btn ghost sm" href="https://github.com/khaledahmed212/LaunchPC/releases" target="_blank" rel="noopener" data-ar="كل الإصدارات على GitHub">All versions on GitHub</a></div>
+</div></section>
+
 <section id="faq" style="padding-top:20px"><div class="wrap">
-  <div class="sh reveal"><span class="eyebrow">FAQ</span><h2>Questions</h2></div>
+  <div class="sh reveal"><span class="eyebrow" data-ar="الأسئلة">FAQ</span><h2 data-ar="أسئلة شائعة">Questions</h2></div>
   <div class="faq">
-    <details class="reveal"><summary>Is LaunchPC free?<svg class="i"><use href="#plus"/></svg></summary><p>Yes, it's free to download and use.</p></details>
-    <details class="reveal"><summary>Will it delete my files without asking?<svg class="i"><use href="#plus"/></svg></summary><p>Never. You choose what to remove, LaunchPC asks first, and removed files go to the Recycle Bin so you can restore them.</p></details>
-    <details class="reveal"><summary>Windows says "Windows protected your PC". Is that normal?<svg class="i"><use href="#plus"/></svg></summary><p>Yes. Windows shows this for new apps it hasn't seen many times before. Click "More info", then "Run anyway".</p></details>
-    <details class="reveal"><summary>How do I get updates?<svg class="i"><use href="#plus"/></svg></summary><p>LaunchPC checks for new versions when it opens. When one is out, click "Update now" and it updates itself.</p></details>
-    <details class="reveal"><summary>Which Windows versions does it work on?<svg class="i"><use href="#plus"/></svg></summary><p>Windows 10 and Windows 11, 64-bit. It uses Microsoft Edge, which is already part of Windows, to draw its window.</p></details>
-    <details class="reveal"><summary>What does "Beta" mean?<svg class="i"><use href="#plus"/></svg></summary><p>LaunchPC is new and still getting better. Everything works, but you might spot rough edges. New versions arrive through in-app updates.</p></details>
+    <details class="reveal"><summary><span data-ar="هل LaunchPC مجاني؟">Is LaunchPC free?</span><svg class="i"><use href="#plus"/></svg></summary><p data-ar="نعم، تحميله واستخدامه مجاني.">Yes, it's free to download and use.</p></details>
+    <details class="reveal"><summary><span data-ar="هل سيحذف ملفاتي دون أن يسألني؟">Will it delete my files without asking?</span><svg class="i"><use href="#plus"/></svg></summary><p data-ar="أبدًا. أنت تختار ما تريد حذفه، وLaunchPC يسألك أولًا، والملفات المحذوفة تذهب إلى سلة المحذوفات لتتمكن من استرجاعها.">Never. You choose what to remove, LaunchPC asks first, and removed files go to the Recycle Bin so you can restore them.</p></details>
+    <details class="reveal"><summary><span data-ar="ويندوز يقول «Windows protected your PC». هل هذا طبيعي؟">Windows says "Windows protected your PC". Is that normal?</span><svg class="i"><use href="#plus"/></svg></summary><p data-ar="نعم. ويندوز يُظهر هذه الرسالة للتطبيقات الجديدة التي لم يرها كثيرًا بعد. اضغط «More info» (مزيد من المعلومات)، ثم «Run anyway» (تشغيل على أي حال).">Yes. Windows shows this for new apps it hasn't seen many times before. Click "More info", then "Run anyway".</p></details>
+    <details class="reveal"><summary><span data-ar="كيف أحصل على التحديثات؟">How do I get updates?</span><svg class="i"><use href="#plus"/></svg></summary><p data-ar="يتحقق LaunchPC من وجود إصدار جديد عند فتحه. عندما يصدر إصدار جديد، اضغط «Update now» وسيحدّث نفسه.">LaunchPC checks for new versions when it opens. When one is out, click "Update now" and it updates itself.</p></details>
+    <details class="reveal"><summary><span data-ar="على أي إصدارات ويندوز يعمل؟">Which Windows versions does it work on?</span><svg class="i"><use href="#plus"/></svg></summary><p data-ar="ويندوز 10 وويندوز 11 بنظام 64 بت. يستخدم متصفح Microsoft Edge الموجود أصلًا في ويندوز لعرض نافذته.">Windows 10 and Windows 11, 64-bit. It uses Microsoft Edge, which is already part of Windows, to draw its window.</p></details>
+    <details class="reveal"><summary><span data-ar="هل التطبيق متوفر بالعربية؟">Is the app in Arabic?</span><svg class="i"><use href="#plus"/></svg></summary><p data-ar="التطبيق نفسه باللغة الإنجليزية حاليًا، والموقع متوفر بالعربية.">The app itself is in English for now. This website is available in Arabic too.</p></details>
+    <details class="reveal"><summary><span data-ar="ماذا تعني «تجريبي»؟">What does "Beta" mean?</span><svg class="i"><use href="#plus"/></svg></summary><p data-ar="LaunchPC جديد وما زال يتحسن. كل شيء يعمل، لكن قد تلاحظ بعض النواقص. الإصدارات الجديدة تصلك عبر التحديثات داخل التطبيق.">LaunchPC is new and still getting better. Everything works, but you might spot rough edges. New versions arrive through in-app updates.</p></details>
+    <details class="reveal"><summary><span data-ar="وجدت مشكلة أو لديك فكرة؟">Found a bug or have an idea?</span><svg class="i"><use href="#plus"/></svg></summary><p data-ar="رائع! استخدم أزرار «أبلغ عن مشكلة» أو «اقترح فكرة» في الأسفل. تحتاج حسابًا مجانيًا على GitHub.">Great! Use the "Report a bug" or "Suggest an idea" buttons below. You'll need a free GitHub account.</p></details>
   </div>
 </div></section>
 
+<section id="feedback" style="padding-top:10px"><div class="wrap"><div class="fb reveal">
+  <div class="fb-ic"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></svg></div>
+  <div class="fb-t"><h3 data-ar="ساعدنا نحسّن LaunchPC">Help make LaunchPC better</h3><p data-ar="وجدت مشكلة أو لديك فكرة؟ أخبرنا على GitHub. يأخذ دقيقة ويساعد كثيرًا.">Found a bug or have an idea? Tell us on GitHub. It takes a minute and helps a lot.</p></div>
+  <div class="fb-b">
+    <a class="btn ghost sm" href="https://github.com/khaledahmed212/LaunchPC/issues/new?template=bug.yml" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="14" rx="5"/><path d="M12 11v10M9 4l1.5 3M15 4l-1.5 3M3 13h4M17 13h4M4 8l3 2M20 8l-3 2M4 19l3-2M20 19l-3-2"/></svg><span data-ar="أبلغ عن مشكلة">Report a bug</span></a>
+    <a class="btn ghost sm" href="https://github.com/khaledahmed212/LaunchPC/issues/new?template=idea.yml" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span data-ar="اقترح فكرة">Suggest an idea</span></a>
+  </div>
+</div></div></section>
+
 <section style="padding-top:20px"><div class="wrap"><div class="final reveal">
-  <h2>Ready to give your PC a boost?</h2>
-  <p>Free for Windows 10 and 11.</p>
-  <a class="btn big dl" href="https://github.com/khaledahmed212/LaunchPC/releases/download/v0.1.1-beta/LaunchPC.exe"><svg class="i"><use href="#dl"/></svg>Download LaunchPC</a>
+  <h2 data-ar="جاهز لتمنح جهازك دفعة؟">Ready to give your PC a boost?</h2>
+  <p data-ar="مجاني لويندوز 10 و 11.">Free for Windows 10 and 11.</p>
+  <a class="btn big dl" href="https://github.com/khaledahmed212/LaunchPC/releases/download/v0.1.1-beta/LaunchPC.exe"><svg class="i"><use href="#dl"/></svg><span data-ar="تحميل LaunchPC">Download LaunchPC</span></a>
 </div></div></section>
 </main>
 
 <footer><div class="wrap">
-  <span>© 2026 LaunchPC. Made by Khaled.</span>
-  <span style="display:flex;gap:22px"><a href="#features">Features</a><a href="#faq">FAQ</a><a href="https://github.com/khaledahmed212/LaunchPC/releases" target="_blank" rel="noopener">All versions</a></span>
+  <span data-ar="© 2026 LaunchPC. صنعه خالد.">© 2026 LaunchPC. Made by Khaled.</span>
+  <span class="flinks"><a href="#features" data-ar="المزايا">Features</a><a href="#whatsnew" data-ar="الجديد">What's new</a><a href="#faq" data-ar="الأسئلة">FAQ</a><a href="https://github.com/khaledahmed212/LaunchPC/issues/new/choose" target="_blank" rel="noopener" data-ar="أبلغ عن مشكلة">Report a bug</a><a href="https://github.com/khaledahmed212/LaunchPC" target="_blank" rel="noopener">GitHub</a></span>
 </div></footer>
+
+<!-- shown after clicking Download -->
+<div class="dlm" id="dlm" hidden>
+  <div class="dlm-card" role="dialog" aria-modal="true" aria-labelledby="dlmT">
+    <button class="dlm-x" type="button" data-dlm-close aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div id="dlmWin">
+      <div class="dlm-ok"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      <h3 id="dlmT" data-ar="بدأ التحميل!">Your download has started!</h3>
+      <p class="dlm-sub" data-ar="عند فتح <b>LaunchPC.exe</b> قد يُظهر ويندوز تحذيرًا أزرق لأن التطبيق جديد. هذا طبيعي. إليك ما تفعله:">When you open <b>LaunchPC.exe</b>, Windows may show a blue warning because the app is new. That's normal. Here's what to do:</p>
+      <div class="ss" id="ss" data-step="1" dir="ltr" aria-hidden="true">
+        <div class="ss-t">Windows protected your PC</div>
+        <div class="ss-b">Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</div>
+        <span class="ss-more" id="ssMore">More info</span>
+        <div class="ss-info">App:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;LaunchPC.exe<br>Publisher:&nbsp;&nbsp;Unknown publisher</div>
+        <div class="ss-btns"><span class="ss-btn run" id="ssRun">Run anyway</span><span class="ss-btn">Don't run</span></div>
+        <svg class="ss-cur" id="ssCur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#000" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      </div>
+      <ol class="dlm-steps">
+        <li data-s="1" class="on"><b>1</b><span data-ar="اضغط <b>More info</b> (مزيد من المعلومات)">Click <b>More info</b></span></li>
+        <li data-s="2"><b>2</b><span data-ar="ثم اضغط <b>Run anyway</b> (تشغيل على أي حال)">Then click <b>Run anyway</b></span></li>
+      </ol>
+      <p class="dlm-note"><span data-ar="تحتاج لفعل هذا مرة واحدة فقط. لم يبدأ التحميل؟">You only need to do this once. Download didn't start?</span> <a class="dl again" href="https://github.com/khaledahmed212/LaunchPC/releases/download/v0.1.1-beta/LaunchPC.exe" data-ar="حاول مرة أخرى">Try again</a></p>
+    </div>
+    <div id="dlmOther" hidden>
+      <div class="dlm-ok pc"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+      <h3 data-ar="LaunchPC لأجهزة ويندوز">LaunchPC is for Windows PCs</h3>
+      <p class="dlm-sub" data-ar="يبدو أنك على هاتف أو جهاز ماك. افتح هذه الصفحة على جهاز الكمبيوتر بنظام ويندوز لتحميله.">Looks like you're on a phone or a Mac. Open this page on your Windows PC to download it.</p>
+      <div class="dlm-link" dir="ltr">khaledahmed212.github.io/LaunchPC</div>
+      <div class="dlm-acts"><button class="btn primary sm" type="button" id="dlmShare" data-ar="أرسل الرابط لجهازي">Send the link to my PC</button><a class="btn ghost sm dl again" href="https://github.com/khaledahmed212/LaunchPC/releases/download/v0.1.1-beta/LaunchPC.exe" data-ar="تحميل على أي حال">Download anyway</a></div>
+    </div>
+  </div>
+</div>
 
 <script>
 // sticky header border
@@ -1000,7 +1162,7 @@ function showStep() {
   const dots = STEPS.map((_, i) => `<i class="${i === T ? "on" : i < T ? "done" : ""}"></i>`).join("");
   tip.classList.toggle("done", !!s.final);
   tip.innerHTML = `<div class="stp">${s.final ? "Done" : `Step ${T + 1} of ${STEPS.length - 1}`}<button data-tour-act="end" title="End tour">${I("x")}</button></div><h4>${s.title}</h4><p>${s.text}</p>
-    <div class="row">${s.final ? `<button class="p-btn" data-tour-act="restart">${I("refresh")}Again</button><span style="flex:1"></span><a class="p-btn pri" href="${dl}">${I("down")}Download LaunchPC</a>`
+    <div class="row">${s.final ? `<button class="p-btn" data-tour-act="restart">${I("refresh")}Again</button><span style="flex:1"></span><a class="p-btn pri dl" href="${dl}">${I("down")}Download LaunchPC</a>`
       : s.wait ? `<span class="hint"><i></i>${s.hint}</span><span style="flex:1"></span><button class="skip" data-tour-act="next">Skip</button>` : `<span style="flex:1"></span><button class="p-btn pri" data-tour-act="next">Next</button>`}</div>${s.final ? "" : `<div class="dots" style="margin-top:12px">${dots}</div>`}`;
   if (s.wait !== "bell") closeNC();
   place();
@@ -1036,15 +1198,110 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && T !== null
 render("overview"); renderNC();
 })();
 
-// always point the Download buttons at the newest version on GitHub
-fetch("https://api.github.com/repos/khaledahmed212/LaunchPC/releases?per_page=5").then(r => r.json()).then(list => {
-  const rel = (list || []).find(r => !r.draft && r.assets && r.assets.some(a => /\.exe$/i.test(a.name)));
-  if (!rel) return;
-  const a = rel.assets.find(a => /\.exe$/i.test(a.name));
+// ---------- language (English / Arabic)
+const isAr = () => document.documentElement.lang === "ar";
+let REL = null, RELS = null;
+function setLang(l, save) {
+  const ar = l === "ar", root = document.documentElement;
+  root.lang = ar ? "ar" : "en"; root.dir = ar ? "rtl" : "ltr";
+  document.querySelectorAll("[data-ar]").forEach(el => {
+    if (el.dataset.en === undefined) el.dataset.en = el.innerHTML;
+    el.innerHTML = ar ? el.dataset.ar : el.dataset.en;
+  });
+  const b = document.getElementById("langBtn");
+  b.textContent = ar ? "English" : "عربي"; b.lang = ar ? "en" : "ar";
+  b.title = ar ? "Switch to English" : "التبديل إلى العربية";
+  document.title = ar ? "LaunchPC – نظّف جهازك وسرّعه من مكان واحد" : "LaunchPC – Clean up and speed up your Windows PC";
+  renderMeta(); renderReleases();
+  if (save) try { localStorage.setItem("lpc_lang", l); } catch (e) {}
+}
+document.getElementById("langBtn").addEventListener("click", () => setLang(isAr() ? "en" : "ar", true));
+
+// ---------- version line + "What's new" (always from GitHub)
+function renderMeta() {
+  const v = REL ? REL.v : "0.1.1", mb = REL ? REL.mb : "12.9";
+  document.getElementById("meta").textContent = isAr() ? `الإصدار ${v} التجريبي · ${mb} ميجابايت · بدون حساب` : `Version ${v} Beta · ${mb} MB · No account needed`;
+}
+const escH = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;"})[c]);
+function renderReleases() {
+  const box = document.getElementById("relList");
+  box.querySelectorAll(".tag").forEach(t => t.textContent = isAr() ? "الأحدث" : "Latest");
+  if (!RELS) {
+    box.querySelectorAll("time").forEach(t => t.textContent = new Date(t.getAttribute("datetime") + "T12:00").toLocaleDateString(isAr() ? "ar" : "en", {day:"numeric", month:"long", year:"numeric"}));
+    box.querySelectorAll(".ritem").forEach(a => a.dir = "ltr");
+    return;
+  }
+  box.innerHTML = RELS.slice(0, 4).map((r, i) => {
+    const lines = (r.body || "").split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const items = lines.filter(l => /^[-*] /.test(l)).map(l => l.slice(2));
+    const intro = lines.find(l => !/^[-*#] /.test(l) && !/^#/.test(l));
+    const name = r.tag_name.replace(/^v/, "").replace(/-beta$/i, " Beta");
+    const date = new Date(r.published_at).toLocaleDateString(isAr() ? "ar" : "en", {day:"numeric", month:"long", year:"numeric"});
+    return `<article class="ritem${i === 0 ? " latest" : ""}"><div class="rhead"><b dir="ltr">${escH(name)}</b>${i === 0 ? `<span class="tag">${isAr() ? "الأحدث" : "Latest"}</span>` : ""}<time datetime="${r.published_at}">${date}</time></div>
+      <div dir="ltr" style="text-align:left">${intro ? `<p>${escH(intro)}</p>` : ""}${items.length ? `<ul>${items.map(t => `<li>${escH(t)}</li>`).join("")}</ul>` : ""}</div></article>`;
+  }).join("");
+}
+fetch("https://api.github.com/repos/khaledahmed212/LaunchPC/releases?per_page=10").then(r => r.json()).then(list => {
+  const rels = (list || []).filter(r => !r.draft && r.assets && r.assets.some(a => /\.exe$/i.test(a.name)));
+  if (!rels.length) return;
+  const a = rels[0].assets.find(a => /\.exe$/i.test(a.name));
   document.querySelectorAll("a.dl").forEach(el => el.href = a.browser_download_url);
-  const v = rel.tag_name.replace(/^v/, "").replace(/-beta$/i, " Beta");
-  document.getElementById("meta").textContent = `Version ${v} · ${(a.size / 1048576).toFixed(1)} MB · No account needed`;
+  REL = {v:rels[0].tag_name.replace(/^v/, "").replace(/-beta$/i, ""), mb:(a.size / 1048576).toFixed(1)};
+  RELS = rels;
+  renderMeta(); renderReleases();
 }).catch(() => {});
+
+// ---------- after clicking Download: help with the Windows warning
+const dlm = document.getElementById("dlm"), ss = document.getElementById("ss"), cur = document.getElementById("ssCur");
+const onWindows = /Windows/i.test(navigator.userAgent) && !/Windows Phone/i.test(navigator.userAgent);
+let ssTimer = 0, lastFocus = null;
+function ssStep(n) {
+  ss.dataset.step = n;
+  document.querySelectorAll(".dlm-steps li").forEach(li => li.classList.toggle("on", li.dataset.s == n));
+  const t = document.getElementById(n == 1 ? "ssMore" : "ssRun");
+  requestAnimationFrame(() => {
+    cur.style.left = (t.offsetLeft + t.offsetWidth * .6) + "px"; cur.style.top = (t.offsetTop + t.offsetHeight * .55) + "px";
+    setTimeout(() => { cur.classList.remove("tap"); void cur.offsetWidth; cur.classList.add("tap"); }, 850);
+  });
+}
+function openDlm() {
+  lastFocus = document.activeElement;
+  document.getElementById("dlmWin").hidden = !onWindows; document.getElementById("dlmOther").hidden = onWindows;
+  dlm.hidden = false; requestAnimationFrame(() => dlm.classList.add("on"));
+  document.body.style.overflow = "hidden";
+  dlm.querySelector(".dlm-x").focus({preventScroll:true});
+  if (onWindows) { cur.style.left = "70%"; cur.style.top = "85%"; setTimeout(() => ssStep(1), 300); clearInterval(ssTimer); ssTimer = setInterval(() => ssStep(ss.dataset.step == 1 ? 2 : 1), 3200); }
+}
+function closeDlm() {
+  if (dlm.hidden) return;
+  dlm.classList.remove("on"); clearInterval(ssTimer); document.body.style.overflow = "";
+  setTimeout(() => { dlm.hidden = true; }, 300);
+  lastFocus?.focus?.({preventScroll:true});
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a.dl");
+  if (a && !a.classList.contains("again")) {
+    if (!onWindows) e.preventDefault();
+    setTimeout(openDlm, onWindows ? 450 : 0);
+  }
+});
+dlm.addEventListener("click", e => {
+  if (e.target === dlm || e.target.closest("[data-dlm-close]")) return closeDlm();
+  const li = e.target.closest(".dlm-steps li"); if (li) { clearInterval(ssTimer); ssStep(li.dataset.s); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDlm(); });
+document.getElementById("dlmShare").addEventListener("click", async e => {
+  const url = "https://khaledahmed212.github.io/LaunchPC/", btn = e.currentTarget;
+  try {
+    if (navigator.share) await navigator.share({title:"LaunchPC", text:isAr() ? "افتح هذا على جهاز الكمبيوتر لتحميل LaunchPC" : "Open this on your PC to download LaunchPC", url});
+    else { await navigator.clipboard.writeText(url); btn.textContent = isAr() ? "تم نسخ الرابط" : "Link copied"; }
+  } catch (err) {}
+});
+
+// ---------- start in the visitor's language
+let startLang = null;
+try { startLang = localStorage.getItem("lpc_lang"); } catch (e) {}
+setLang(startLang || ((navigator.language || "").toLowerCase().startsWith("ar") ? "ar" : "en"), false);
 </script>
 </body>
 </html>
