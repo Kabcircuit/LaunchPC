@@ -60,10 +60,9 @@ main{overflow-x:clip}
 .lswipe{position:fixed;top:0;bottom:0;left:0;width:160px;pointer-events:none;z-index:300;view-transition-name:lswipe;
   background:linear-gradient(90deg,transparent,rgba(30,107,255,.28) 34%,rgba(120,170,255,.75) 47%,#fff 50%,rgba(120,170,255,.75) 53%,rgba(30,107,255,.28) 66%,transparent)}
 html.vtl::view-transition-old(root),html.vtl::view-transition-new(root),html.vtl::view-transition-group(lswipe),html.vtl::view-transition-new(lswipe),html.vtl::view-transition-old(lswipe){animation:none;mix-blend-mode:normal}
-l-w{display:inline-block;white-space:nowrap}
-l-w.lw,l-c{display:inline-block;animation:lwIn .85s cubic-bezier(.22,1,.36,1) both}
-@keyframes lwIn{from{opacity:0;transform:translateY(.5em) scale(.94);filter:blur(10px)}}
-.hero h1 span l-c,.hero h1 span l-w{background:linear-gradient(90deg,#5C9BFF,#1E6BFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+l-w{display:inline}
+l-w.lw,l-c,.lw-unit{position:relative;animation:lwIn .85s cubic-bezier(.22,1,.36,1) backwards}
+@keyframes lwIn{from{opacity:0;top:.55em;filter:blur(10px)}}
 .langbtn.flip{animation:lbflip .6s cubic-bezier(.34,1.56,.64,1)}
 @keyframes lbflip{0%{transform:perspective(200px) rotateX(0)}45%{transform:perspective(200px) rotateX(90deg)}100%{transform:perspective(200px) rotateX(0)}}
 /* ---------- language switch + Arabic */
@@ -579,7 +578,7 @@ footer a:hover{color:var(--text)}
   <p class="lead" data-ar="يكشف لك LaunchPC ما يملأ قرصك ويبطئ جهازك: الملفات غير الضرورية، والملفات الضخمة، والملفات المكررة، والبرامج التي لا تستخدمها، والبرامج التي تعمل مع بدء ويندوز. ثم يساعدك على إصلاح كل ذلك بنقرة واحدة.">LaunchPC shows what's filling your drive and slowing you down: junk files, huge files, duplicates, apps you never use and apps that launch with Windows. Then it helps you fix it in a click.</p>
   <div class="ctas" id="download">
     <a class="btn primary big dl" href="https://github.com/khaledahmed212/LaunchPC/releases/download/v0.1.1-beta/LaunchPC.exe"><svg class="i"><use href="#dl"/></svg><span data-ar="تحميل لويندوز">Download for Windows</span></a>
-    <a class="btn ghost big" href="#features" data-ar="اكتشف ما يفعله">See what it does</a>
+    <a class="btn ghost big" href="#features"><span data-ar="اكتشف ما يفعله">See what it does</span></a>
   </div>
   <div class="meta" id="meta">Version 0.1.1 Beta · 12.9 MB · No account needed</div>
 
@@ -1227,6 +1226,7 @@ function setLang(l, save) {
 }
 // ---------- animated language switch: a light sweep reveals the new language, then the text floats in
 function splitIn(el, delay, letters) {
+  if (/flex|grid/.test(getComputedStyle(el).display)) return;
   const orig = el.innerHTML, tok = {};
   const units = letters ? el.textContent.replace(/\s/g, "").length : el.textContent.trim().split(/\s+/).length;
   const step = Math.min(letters ? 24 : 60, 650 / Math.max(1, units));
@@ -1244,6 +1244,9 @@ function splitIn(el, delay, letters) {
         frag.append(w);
       });
       n.replaceWith(frag);
+    } else if (n.nodeType === 1 && n.matches("h1 > span")) {
+      // gradient text animates as one piece so its colors never jump
+      n.classList.add("lw-unit"); n.style.animationDelay = (delay + i++ * step) + "ms";
     } else if (n.nodeType === 1 && n.namespaceURI !== "http://www.w3.org/2000/svg") walk(n);
   });
   walk(el);
@@ -1251,7 +1254,7 @@ function splitIn(el, delay, letters) {
 }
 function textIn(toAr, sweep) {
   const vw = innerWidth, vh = innerHeight;
-  document.querySelectorAll("h1, h2, .eyebrow, .lead, .sh p, .chip > span, .ctas .btn > span, .ctas .btn.ghost, .tryrow .live > span, .final p").forEach(el => {
+  document.querySelectorAll("h1, h2, .eyebrow, .lead, .sh p, .chip > span, .ctas .btn > span, .tryrow .live > span, .final p").forEach(el => {
     const r = el.getBoundingClientRect();
     if (r.bottom < 0 || r.top > vh || !r.width) return;
     const x = toAr ? 1 - r.right / vw : r.left / vw;
