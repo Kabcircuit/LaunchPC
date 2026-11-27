@@ -1,0 +1,16 @@
+name: Suggest an idea
+description: A new feature or something that could work better
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What's your idea?
+      placeholder: It would be great if LaunchPC could...
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: How would it help you?
